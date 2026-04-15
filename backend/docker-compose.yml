@@ -1,0 +1,10 @@
+services:
+  watermask:
+    build: .
+    ports:
+      - "5001:5000"
+    volumes:
+      # Mount your Earth Engine JSON key (read-only)
+      - ./varuna-drishti-ee2fd85218d5.json:/secrets/ee-key.json:ro
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/secrets/ee-key.json
